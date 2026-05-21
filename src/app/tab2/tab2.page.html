@@ -1,17 +1,52 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Produto</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ion-card *ngIf="produtos.length > 0">
+
+    <img [src]="produtos[indice].image" height="200">
+
+    <ion-card-header>
+      <ion-card-title>
+        {{ produtos[indice].title }}
+      </ion-card-title>
+
+      <ion-card-subtitle>
+        {{ produtos[indice].category }}
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      {{ produtos[indice].description }}
+      <br><br>
+
+      <strong>
+        R$ {{ produtos[indice].price }}
+      </strong>
+    </ion-card-content>
+
+  </ion-card>
+
+  <div class="botoes">
+
+    <ion-button
+      (click)="anterior()"
+      [disabled]="indice === 0">
+
+      Anterior
+    </ion-button>
+
+    <ion-button
+      (click)="proximo()"
+      [disabled]="indice === produtos.length - 1">
+
+      Próximo
+    </ion-button>
+
+  </div>
+
 </ion-content>
