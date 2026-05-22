@@ -1,18 +1,42 @@
 import { Component, OnInit } from '@angular/core';
-import { IonicModule } from '@ionic/angular';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardSubtitle,
+  IonCardContent,
+  IonButton
+} from '@ionic/angular/standalone';
 import { ProductService } from '../services/product.service';
 
 @Component({
   selector: 'app-tab2',
-  templateUrl: 'tab2.page.html',
   standalone: true,
-  imports: [IonicModule, CommonModule]
+  imports: [
+    CommonModule,
+    NgIf,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
+    IonButton
+  ],
+  templateUrl: './tab2.page.html',
+  styleUrls: ['./tab2.page.scss'],
 })
 export class Tab2Page implements OnInit {
-
   produtos: any[] = [];
-  indice: number = 0;
+  indice = 0;
 
   constructor(private productService: ProductService) {}
 
@@ -33,5 +57,4 @@ export class Tab2Page implements OnInit {
       this.indice--;
     }
   }
-
 }

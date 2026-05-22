@@ -1,18 +1,43 @@
 import { Component, OnInit } from '@angular/core';
-import { IonicModule } from '@ionic/angular';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgIf, NgFor } from '@angular/common';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardSubtitle,
+  IonCardContent,
+  IonButton
+} from '@ionic/angular/standalone';
 import { ProductService } from '../services/product.service';
 
 @Component({
   selector: 'app-tab3',
-  templateUrl: 'tab3.page.html',
   standalone: true,
-  imports: [IonicModule, CommonModule]
+  imports: [
+    CommonModule,
+    NgIf,
+    NgFor,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
+    IonButton
+  ],
+  templateUrl: './tab3.page.html',
+  styleUrls: ['./tab3.page.scss'],
 })
 export class Tab3Page implements OnInit {
-
   produtos: any[] = [];
-  mostrar: boolean = false;
+  mostrar = false;
 
   constructor(private productService: ProductService) {}
 
@@ -25,5 +50,4 @@ export class Tab3Page implements OnInit {
   toggleLista() {
     this.mostrar = !this.mostrar;
   }
-
 }
